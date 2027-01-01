@@ -5,12 +5,38 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "saranjith.ca"
+        }
+      ],
+      "destination": "https://www.saranjith.ca/:path*",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
     }
   ],
   "headers": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "saranjith.ca"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=86400; includeSubDomains"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
